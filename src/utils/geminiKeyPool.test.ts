@@ -5,14 +5,17 @@ import { collectGeminiKeysFromEnv, GeminiKeyPool } from './geminiKeyPool.ts';
 test('collectGeminiKeysFromEnv collects comma-separated, primary, and numbered keys without duplicates', () => {
   const keys = collectGeminiKeysFromEnv({
     GEMINI_API_KEYS: 'keyA, keyB\nkeyC',
-    GEMINI_API_KEY: 'keyB',
+    GEMINI_API_KEY: 'keyB, keyG',
+    GEMINI_API_KEY1: 'keyI',
+    GEMINI_API_KEY4: 'keyJ',
     GEMINI_API_KEY_1: 'keyD',
     GEMINI_API_KEY_10: 'keyE',
     GEMINI_API_KEY_2: 'keyF',
+    VITE_GEMINI_API_KEY_3: 'keyH',
     OTHER_VAR: 'ignored',
   });
 
-  assert.deepEqual(keys, ['keyA', 'keyB', 'keyC', 'keyD', 'keyF', 'keyE']);
+  assert.deepEqual(keys, ['keyA', 'keyB', 'keyC', 'keyG', 'keyI', 'keyD', 'keyF', 'keyH', 'keyJ', 'keyE']);
 });
 
 test('collectGeminiKeysFromEnv ignores placeholder values', () => {

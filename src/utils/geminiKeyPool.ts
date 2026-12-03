@@ -34,24 +34,28 @@ export function collectGeminiKeysFromEnv(env: Record<string, string | undefined>
     }
   };
 
-  if (env.GEMINI_API_KEYS) {
-    for (const part of env.GEMINI_API_KEYS.split(/[,;\n\r]+/)) {
+  const addKeyList = (raw: string | undefined) => {
+    if (!raw) return;
+    for (const part of raw.split(/[,;\n\r]+/)) {
       addKey(part);
     }
-  }
+  };
 
-  addKey(env.GEMINI_API_KEY);
+  addKeyList(env.GEMINI_API_KEYS);
+  addKeyList(env.VITE_GEMINI_API_KEYS);
+  addKeyList(env.GEMINI_API_KEY);
+  addKeyList(env.VITE_GEMINI_API_KEY);
 
   const numberedEntries = Object.keys(env)
-    .filter((k) => /^GEMINI_API_KEY_\d+$/i.test(k))
+    .filter((k) => /^(?:VITE_)?GEMINI_API_KEY_?\d+$/i.test(k))
     .sort((a, b) => {
-      const na = Number(a.split('_').pop() || 0);
-      const nb = Number(b.split('_').pop() || 0);
+      const na = Number((a.match(/\d+$/) || ['0'])[0]);
+      const nb = Number((b.match(/\d+$/) || ['0'])[0]);
       return na - nb;
     });
 
   for (const envName of numberedEntries) {
-    addKey(env[envName]);
+    addKeyList(env[envName]);
   }
 
   return collected;
