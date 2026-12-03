@@ -26,6 +26,7 @@ import { TargetPlanner } from './components/TargetPlanner';
 import { MultiYearTracker } from './components/MultiYearTracker';
 import { GradingRulesModal } from './components/GradingRulesModal';
 import { prepareFilePayloadForUpload } from './utils/imageCompress';
+import { extractResultWithGemini } from './utils/geminiClient';
 
 const STORAGE_KEYS = {
   examInfo: 'resultlens_exam_info',
@@ -173,20 +174,7 @@ export default function App() {
 
     try {
       const { base64Data, mimeType } = await prepareFilePayloadForUpload(file);
-
-      const response = await fetch('/api/extract-result', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          base64Data,
-          mimeType,
-        }),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to read the result sheet.');
-      }
+      const data = await extractResultWithGemini({ base64Data, mimeType });
 
       const extractedExam: StudentExamInfo = {
         studentName: data.studentName || '',
@@ -194,15 +182,15 @@ export default function App() {
         registration: data.registration || '',
         examYear: data.examYear || '',
         examName: data.examName || 'Bachelor Degree (Honours) 1st Year',
-        yearLevel: inferYearLevel(data.examName || '', data.yearLevel),
+        yearLevel: inferYearLevel(data.examName || ''),
         resultStatus: data.resultStatus || 'Promoted',
       };
 
       const extractedCourses: CourseItem[] = (data.courses || []).map(
-        (c: { courseCode?: string; courseName?: string; letterGrade?: string }, idx: number) => ({
+        (c: { courseCode?: string; letterGrade?: string }, idx: number) => ({
           id: `ext-${Date.now()}-${idx}`,
           courseCode: (c.courseCode || '').trim(),
-          courseName: (c.courseName || '').trim(),
+          courseName: '',
           letterGrade: normalizeGrade(c.letterGrade || 'B'),
           credit: 4,
         })
@@ -224,9 +212,7 @@ export default function App() {
       setExtractError(
         err instanceof Error
           ? err.message
-          : language === 'bn'
-          ? 'রেজাল্ট পড়তে সমস্যা হয়েছে। নিজে লিখে তথ্য দিতে পারেন।'
-          : 'Failed to analyze file. Please try entering manually.'
+          : String(err || 'Failed to extract result sheet.')
       );
     } finally {
       setIsExtracting(false);
@@ -237,8 +223,10 @@ export default function App() {
     setExtractError(null);
     setExamInfo(SAMPLE_NU_EXAM_INFO);
     setCourses(SAMPLE_NU_COURSES);
-    setHasConfirmed(false);
-    setActiveScreen('edit');
+    setHasConfirmed(true);
+    setCelebrationTrigger((c) => c + 1);
+    setActiveScreen('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleEnterManual = () => {

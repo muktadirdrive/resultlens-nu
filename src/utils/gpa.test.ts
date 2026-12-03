@@ -20,15 +20,15 @@ test('normalizeGrade maps NU grades and absent/fail variants accurately', () => 
 
 test('calculateAnalysis computes credit-weighted and simple-average GPA with rounding', () => {
   const analysis = calculateAnalysis(SAMPLE_NU_COURSES, SAMPLE_NU_EXAM_INFO, DEFAULT_GRADING_SCALE, DEFAULT_CLASS_RULES);
-  // Sample points: A(3.75)*4 + B+(3.25)*4 + A-(3.50)*4 + B(3.00)*4 + C+(2.50)*4 + B+(3.25)*4
-  // Average = (3.75 + 3.25 + 3.50 + 3.00 + 2.50 + 3.25) / 6 = 19.25 / 6 = 3.2083 -> 3.21
-  assert.equal(analysis.weightedGpa, 3.21);
-  assert.equal(analysis.simpleGpa, 3.21);
-  assert.equal(analysis.totalCredits, 24);
-  assert.equal(analysis.classRule.id, 'first');
+  // Sample points: B(3.00) + C+(2.50) + B-(2.75) + B(3.00) + B-(2.75) + B-(2.75) + B(3.00) + A+(4.00) = 23.75 / 8 = 2.96875 -> 2.97
+  assert.equal(analysis.weightedGpa, 2.97);
+  assert.equal(analysis.simpleGpa, 2.97);
+  assert.equal(analysis.totalCredits, 32);
+  assert.equal(analysis.classRule.id, 'second');
   assert.equal(analysis.isProvisional, true);
-  assert.equal(analysis.bestCourses[0].courseCode, '212001');
-  assert.equal(analysis.weakestCourses[0].courseCode, '212207');
+  assert.equal(analysis.nextClassDistance.deltaNeeded, 0.03);
+  assert.equal(analysis.bestCourses[0].courseCode, '8216652');
+  assert.equal(analysis.weakestCourses[0].courseCode, '8212151');
   assert.equal(analysis.lowGradeCourses.length, 1);
 });
 

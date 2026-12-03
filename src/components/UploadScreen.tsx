@@ -171,11 +171,11 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
                 className="rounded-2xl border border-rose-200 dark:border-rose-900/80 bg-rose-50 dark:bg-rose-950/50 p-4 text-sm text-rose-800 dark:text-rose-200 space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-start gap-2.5">
+                  <div className="flex items-start gap-2.5 min-w-0">
                     <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-semibold">{t.errorTitle}</p>
-                      <p className="text-xs opacity-90 mt-0.5">{activeError}</p>
+                      <p className="text-xs opacity-90 mt-1 break-words font-mono">{activeError}</p>
                     </div>
                   </div>
                   <button

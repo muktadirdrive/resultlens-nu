@@ -58,24 +58,26 @@ export const DEFAULT_CLASS_RULES: ClassRule[] = [
 ];
 
 export const SAMPLE_NU_EXAM_INFO: StudentExamInfo = {
-  studentName: 'Nusrat Jahan Mim',
-  roll: '2204891',
-  registration: '21209451832',
-  examYear: '2022',
+  studentName: 'MUKTADIR HOSSAIN',
+  roll: '5375450',
+  registration: '24221294440',
+  examYear: '2025',
   examName: 'Bachelor Degree (Honours) 1st Year',
   yearLevel: '1st Year',
   resultStatus: 'Promoted',
 };
 
 export const SAMPLE_NU_COURSES: CourseItem[] = [
-  { id: 'c1', courseCode: '212001', courseName: 'History of the Emergence of Independent Bangladesh', letterGrade: 'A', credit: 4 },
-  { id: 'c2', courseCode: '212201', courseName: 'Microeconomics', letterGrade: 'B+', credit: 4 },
-  { id: 'c3', courseCode: '212203', courseName: 'Macroeconomics', letterGrade: 'A-', credit: 4 },
-  { id: 'c4', courseCode: '212205', courseName: 'Basic Mathematics for Economics', letterGrade: 'B', credit: 4 },
-  { id: 'c5', courseCode: '212207', courseName: 'Basic Statistics', letterGrade: 'C+', credit: 4 },
-  { id: 'c6', courseCode: '212209', courseName: 'Bangladesh Economy', letterGrade: 'B+', credit: 4 },
+  { id: 'c1', courseCode: '8211571', courseName: '', letterGrade: 'B', credit: 4 },
+  { id: 'c2', courseCode: '8212151', courseName: '', letterGrade: 'C+', credit: 4 },
+  { id: 'c3', courseCode: '8212153', courseName: '', letterGrade: 'B-', credit: 4 },
+  { id: 'c4', courseCode: '8212155', courseName: '', letterGrade: 'B', credit: 4 },
+  { id: 'c5', courseCode: '8212157', courseName: '', letterGrade: 'B-', credit: 4 },
+  { id: 'c6', courseCode: '8213457', courseName: '', letterGrade: 'B-', credit: 4 },
+  { id: 'c7', courseCode: '8216651', courseName: '', letterGrade: 'B', credit: 4 },
+  { id: 'c8', courseCode: '8216652', courseName: '', letterGrade: 'A+', credit: 4 },
 ];
 
 export const SAMPLE_MULTI_YEAR_RECORDS: YearRecord[] = [
-  { id: 'y1', yearLabel: '1st Year', examYear: '2022', gpa: 3.17, credits: 24, status: 'Promoted' },
+  { id: 'y1', yearLabel: '1st Year', examYear: '2025', gpa: 2.97, credits: 32, status: 'Promoted' },
 ];

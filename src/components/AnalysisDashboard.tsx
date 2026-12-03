@@ -32,6 +32,7 @@ import { TRANSLATIONS } from '../i18n/translations';
 import { GpaRing } from './GpaRing';
 import { ShareableSummaryCard } from './ShareableSummaryCard';
 import { downloadSummaryPdf, downloadSummaryPng } from '../utils/exportResult';
+import { generateStudyAdviceWithGemini } from '../utils/geminiClient';
 
 interface AnalysisDashboardProps {
   language: Language;
@@ -114,27 +115,19 @@ export const AnalysisDashboard: React.FC<AnalysisDashboardProps> = ({
     setAdvisorLoading(true);
     setAdvisorError(null);
     try {
-      const res = await fetch('/api/study-advisor', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          examName: examInfo.examName,
-          gpa: analysis.weightedGpa,
-          classLabel: analysis.classRule.labelEn,
-          resultStatus: examInfo.resultStatus,
-          courses: analysis.coursePerformance.map((c) => ({
-            courseCode: c.courseCode,
-            courseName: c.courseName,
-            letterGrade: c.letterGrade,
-            credit: c.credit,
-          })),
-          language,
-        }),
+      const data = await generateStudyAdviceWithGemini({
+        examName: examInfo.examName,
+        gpa: analysis.weightedGpa,
+        classLabel: analysis.classRule.labelEn,
+        resultStatus: examInfo.resultStatus,
+        courses: analysis.coursePerformance.map((c) => ({
+          courseCode: c.courseCode,
+          courseName: c.courseName,
+          letterGrade: c.letterGrade,
+          credit: c.credit,
+        })),
+        language,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Advisor request failed');
-      }
       setAdvisorData(data);
     } catch (err) {
       setAdvisorError(

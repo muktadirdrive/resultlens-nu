@@ -100,7 +100,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Non-sticky workspace utility strip */}
       <div className="border-b border-slate-200/60 dark:border-slate-800/60 bg-slate-50/70 dark:bg-slate-900/40">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs overflow-x-auto">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-1.5 sm:gap-2 text-xs">
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Language Segmented Control */}
             <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-200/70 dark:bg-slate-800">
@@ -132,7 +132,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/80 whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 min-h-[30px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/80 whitespace-nowrap transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5 text-indigo-600" />}
               <span>{theme === 'dark' ? (language === 'bn' ? 'লাইট' : 'Light') : language === 'bn' ? 'ডার্ক' : 'Dark'}</span>
@@ -143,20 +143,22 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={onOpenRules}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/80 whitespace-nowrap transition-colors"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 min-h-[30px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/80 whitespace-nowrap transition-colors"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
-              <span>{t.rulesBtn}</span>
+              <span className="sm:hidden">{language === 'bn' ? t.rulesBtn : 'Rules'}</span>
+              <span className="hidden sm:inline">{t.rulesBtn}</span>
             </button>
 
             {hasSavedData && (
               <button
                 type="button"
                 onClick={onClearData}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40 whitespace-nowrap transition-colors"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 min-h-[30px] rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40 whitespace-nowrap transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
-                <span>{t.clearData}</span>
+                <span className="sm:hidden">{language === 'bn' ? t.clearData : 'Clear'}</span>
+                <span className="hidden sm:inline">{t.clearData}</span>
               </button>
             )}
           </div>

@@ -117,7 +117,7 @@ export const TRANSLATIONS: Record<
     selectFile: 'ফাইল বেছে নিন',
     analyzeWithAi: 'AI দিয়ে রেজাল্ট পড়ুন',
     scanningAi: 'রেজাল্ট শিট স্ক্যান করা হচ্ছে...',
-    trySample: 'স্যাম্পল রেজাল্ট দেখুন',
+    trySample: 'স্যাম্পল রেজাল্ট লোড করুন',
     enterManual: 'নিজে লিখে তথ্য দিন',
     howItWorksTitle: 'কীভাবে কাজ করে',
     steps: [
@@ -225,7 +225,7 @@ export const TRANSLATIONS: Record<
     selectFile: 'Choose File',
     analyzeWithAi: 'Extract Result with AI',
     scanningAi: 'Reading your result sheet...',
-    trySample: 'Try Sample Result',
+    trySample: 'Load sample result',
     enterManual: 'Enter Manually',
     howItWorksTitle: 'How it works',
     steps: [
