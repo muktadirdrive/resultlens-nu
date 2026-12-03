@@ -9,10 +9,15 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
   const allKeys = collectGeminiKeysFromEnv({ ...env, ...process.env });
 
+  const primaryKey = allKeys[0] || '';
+  const joinedKeys = allKeys.join(',');
+
   return {
     define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(allKeys[0] || ''),
-      'process.env.GEMINI_API_KEYS': JSON.stringify(allKeys.join(',')),
+      'process.env.GEMINI_API_KEY': JSON.stringify(primaryKey),
+      'process.env.GEMINI_API_KEYS': JSON.stringify(joinedKeys),
+      'import.meta.env.VITE_GEMINI_API_KEY': JSON.stringify(primaryKey),
+      'import.meta.env.VITE_GEMINI_API_KEYS': JSON.stringify(joinedKeys),
     },
     plugins: [
       react(),

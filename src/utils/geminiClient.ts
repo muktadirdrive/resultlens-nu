@@ -20,23 +20,35 @@ const EXTRACTION_MODEL = 'gemini-2.5-flash';
 let cachedClientPoolSig = '';
 let cachedClientPool = new GeminiKeyPool([]);
 
-function getClientKeyPool(): GeminiKeyPool {
-  const envRecord: Record<string, string | undefined> = {
-    GEMINI_API_KEY: typeof process !== 'undefined' ? process.env?.GEMINI_API_KEY : undefined,
-    GEMINI_API_KEYS: typeof process !== 'undefined' ? process.env?.GEMINI_API_KEYS : undefined,
-    VITE_GEMINI_API_KEY: import.meta.env?.VITE_GEMINI_API_KEY,
-    VITE_GEMINI_API_KEYS: import.meta.env?.VITE_GEMINI_API_KEYS,
-  };
+function readDefinedValue(getter: () => string | undefined): string | undefined {
+  try {
+    return getter();
+  } catch {
+    return undefined;
+  }
+}
 
-  const keys = collectGeminiKeysFromEnv({
-    GEMINI_API_KEY: envRecord.GEMINI_API_KEY || envRecord.VITE_GEMINI_API_KEY,
-    GEMINI_API_KEYS: envRecord.GEMINI_API_KEYS || envRecord.VITE_GEMINI_API_KEYS,
+function getClientKeyPool(): GeminiKeyPool {
+  const processSingle = readDefinedValue(() => process.env.GEMINI_API_KEY);
+  const processMulti = readDefinedValue(() => process.env.GEMINI_API_KEYS);
+  const viteSingle = readDefinedValue(() => import.meta.env.VITE_GEMINI_API_KEY);
+  const viteMulti = readDefinedValue(() => import.meta.env.VITE_GEMINI_API_KEYS);
+
+  const rawKeys = collectGeminiKeysFromEnv({
+    GEMINI_API_KEY: processSingle || viteSingle,
+    GEMINI_API_KEYS: processMulti || viteMulti,
   });
 
-  const sig = keys.join('|');
+  // In browser code, raw API keys work directly while __AISTUDIO_SECRET_* tokens
+  // are server-proxy placeholders; try direct keys first if available.
+  const directKeys = rawKeys.filter((k) => !k.startsWith('__AISTUDIO_SECRET_'));
+  const proxyPlaceholders = rawKeys.filter((k) => k.startsWith('__AISTUDIO_SECRET_'));
+  const orderedKeys = directKeys.length > 0 ? [...directKeys, ...proxyPlaceholders] : rawKeys;
+
+  const sig = orderedKeys.join('|');
   if (sig !== cachedClientPoolSig) {
     cachedClientPoolSig = sig;
-    cachedClientPool = new GeminiKeyPool(keys);
+    cachedClientPool = new GeminiKeyPool(orderedKeys);
   }
   return cachedClientPool;
 }

@@ -87,6 +87,8 @@ export function classifyKeyFailure(err: unknown): {
     status === 403 ||
     msg.includes('api_key_invalid') ||
     msg.includes('api key not valid') ||
+    msg.includes('invalid api key') ||
+    msg.includes('api key expired') ||
     msg.includes('permission_denied') ||
     msg.includes('billing');
 
