@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        function isExtensionSource(str) {
+          return typeof str === 'string' && (str.indexOf('chrome-extension://') !== -1 || str.indexOf('moz-extension://') !== -1);
+        }
+        window.addEventListener('error', function (e) {
+          var stack = e && e.error && e.error.stack;
+          if (e && (isExtensionSource(e.filename) || isExtensionSource(stack))) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+        window.addEventListener('unhandledrejection', function (e) {
+          var stack = e && e.reason && e.reason.stack;
+          if (isExtensionSource(stack)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <title>ResultLens — NU Smart Result Analyzer & GPA/CGPA Tracker</title>
+    <meta
+      name="description"
+      content="Smart AI result sheet analyzer, GPA/CGPA calculator, What-If simulator, and multi-year academic tracker for Bangladesh National University (NU) students."
+    />
+    <meta property="og:title" content="ResultLens — NU Smart Result Analyzer" />
+    <meta
+      property="og:description"
+      content="Upload your Bangladesh National University result sheet screenshot or PDF to calculate GPA/CGPA, simulate grades, and plan your target CGPA."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="antialiased selection:bg-teal-500/20 selection:text-teal-900 dark:selection:text-teal-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

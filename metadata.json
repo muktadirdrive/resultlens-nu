@@ -1,0 +1,6 @@
+{
+  "name": "ResultLens",
+  "description": "Smart AI result sheet analyzer, GPA/CGPA calculator, and multi-year academic tracker for Bangladesh National University (NU) students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
